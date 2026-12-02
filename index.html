@@ -1039,6 +1039,24 @@ button {
     }
 }
 </style>
+<style>
+.shop-cart { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; }
+.shop-button, .shop-choice { background:#84cc16; color:#09130a; font:inherit; font-weight:700; border:0; border-radius:8px; padding:.65rem .85rem; cursor:pointer; }
+.shop-secondary { background:#193929; color:#ecfdf5; }
+.shop-actions { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.8rem; }
+.shop-dialog { margin:auto; padding:1.35rem; border:1px solid #25936b; border-radius:16px; width:min(92vw, 480px); max-height:90vh; background:#0a1914; color:#ecfdf5; overflow:auto; }
+.shop-dialog::backdrop { background:rgba(0,0,0,.8); }
+.shop-dialog h2 { padding-right:2rem; margin-bottom:.7rem; }
+.shop-dialog p { margin:.5rem 0; }
+.shop-close { position:absolute; top:.65rem; right:.65rem; }
+.shop-promo img { width:100%; height:auto; max-height:240px; object-fit:contain; }
+.shop-promo strong { color:#bef264; font-size:1.5rem; }
+.shop-form label, .shop-choice { display:block; width:100%; margin-top:.75rem; }
+.shop-form input { display:block; width:100%; margin-top:.25rem; padding:.6rem; font:inherit; }
+.shop-items { list-style:none; }
+.shop-items li { padding:.65rem 0; border-bottom:1px solid #28654c; }
+.shop-items button { margin-left:.5rem; }
+</style>
 </head>
 
 <body>
@@ -1120,6 +1138,7 @@ button {
 
             <div class="service-content">
                 <h3>AETHER</h3>
+                <p style="color: var(--lime)">Gran descuento · Antes <del>S/ 2,800</del> · Ahora <strong>S/ 2,700</strong> · Ahorra S/ 100</p>
                 <p>
                    Lentes inteligentes: la potencia de un asistente virtual en una montura ligera, elegante y lista para tu día a día.
 
@@ -1127,7 +1146,7 @@ button {
                 <button class="explore-button"
                     data-title="AETHER"
                     data-description="AETHER son unos lentes inteligentes que te haran la vida más facil, te guiaran en tus aventuras, te mostraran guiones, traduciran idiomas y te daran respuestas impulsadas por inteligencia artificial."
-                    data-price="S/ 2,800" data-message="Hola, quiero información y realizar un pedido de AETHER.">
+                    data-price="Gran descuento · Antes S/ 2,800 · Ahora S/ 2,700 · Ahorra S/ 100" data-message="Hola, quiero información y realizar un pedido de AETHER.">
                     Explorar →
                 </button>
             </div>
@@ -1336,5 +1355,160 @@ document.addEventListener("keydown", event => {
 });
 </script>
 
+<button type="button" class="shop-button shop-cart" id="shopCart">Carrito (0)</button>
+<dialog class="shop-dialog shop-promo" id="shopPromo" aria-labelledby="promoTitle">
+    <button type="button" class="shop-button shop-secondary shop-close" data-shop-close aria-label="Cerrar promoción">×</button>
+    <h2 id="promoTitle">¡Gran descuento en AETHER!</h2>
+    <img src="aether-glasses.png" alt="Lentes inteligentes AETHER">
+    <p>Antes <del>S/ 2,800</del> · Ahora <strong>S/ 2,700</strong></p>
+    <p>Ahorras S/ 100</p>
+    <button type="button" class="shop-button" id="shopPromoBuy">Comprar ahora</button>
+</dialog>
+<dialog class="shop-dialog" id="shopAdded" aria-labelledby="addedTitle">
+    <button type="button" class="shop-button shop-secondary shop-close" data-shop-close aria-label="Cerrar">×</button>
+    <h2 id="addedTitle">Añadido al carrito</h2>
+    <p id="shopAddedName"></p>
+    <button type="button" class="shop-button" id="shopGoCart">Ir al carrito</button>
+    <button type="button" class="shop-button shop-secondary" data-shop-close>Seguir viendo</button>
+</dialog>
+<dialog class="shop-dialog" id="shopCartDialog" aria-labelledby="cartTitle">
+    <button type="button" class="shop-button shop-secondary shop-close" data-shop-close aria-label="Cerrar carrito">×</button>
+    <h2 id="cartTitle">Tu carrito</h2>
+    <ul class="shop-items" id="shopItems"></ul>
+    <p id="shopEmpty">Tu carrito está vacío.</p>
+    <button type="button" class="shop-button" id="shopCheckout">Continuar a WhatsApp</button>
+</dialog>
+<dialog class="shop-dialog" id="shopOrder" aria-labelledby="orderTitle">
+    <button type="button" class="shop-button shop-secondary shop-close" data-shop-close aria-label="Cerrar formulario">×</button>
+    <h2 id="orderTitle">Datos del pedido</h2>
+    <p id="shopSummary"></p>
+    <form class="shop-form" id="shopForm">
+        <label>Nombre <input name="nombre" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
+        <label>Ciudad <input name="ciudad" autocomplete="address-level2" required maxlength="100" pattern=".*\S.*"></label>
+        <label>Teléfono <input name="telefono" type="tel" autocomplete="tel" required maxlength="25" pattern="\+?[0-9\s]{7,25}"></label>
+        <p>Elige a qué número enviar tus datos y tu pedido.</p>
+        <button class="shop-button shop-choice" type="submit" value="51987822032">WhatsApp · +51 987 822 032</button>
+        <button class="shop-button shop-choice" type="submit" value="51986788414">WhatsApp · +51 986 788 414</button>
+    </form>
+</dialog>
+<script>
+(() => {
+    const byId = id => document.getElementById(id);
+    const products = [...document.querySelectorAll('button[data-title][data-price]')];
+    const cart = new Map();
+    const orderDialog = byId('shopOrder');
+    const cartDialog = byId('shopCartDialog');
+    const addedDialog = byId('shopAdded');
+    const items = byId('shopItems');
+    let order = [];
+    let selectedProduct;
+
+    function makeButton(label, action, secondary = false) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = secondary ? 'shop-button shop-secondary' : 'shop-button';
+        button.textContent = label;
+        button.addEventListener('click', action);
+        return button;
+    }
+
+    function show(dialog) {
+        document.querySelectorAll('.shop-dialog[open]').forEach(open => open.close());
+        dialog.showModal();
+    }
+
+    function price(product) {
+        return product.dataset.title === 'AETHER' ? 'S/ 2,700' : product.dataset.price;
+    }
+
+    function updateCart() {
+        const count = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
+        byId('shopCart').textContent = 'Carrito (' + count + ')';
+        byId('shopEmpty').hidden = count > 0;
+        byId('shopCheckout').hidden = count === 0;
+        items.replaceChildren();
+        for (const [product, quantity] of cart) {
+            const row = document.createElement('li');
+            const name = product.dataset.title;
+            row.textContent = quantity + ' × ' + name + ' · ' + price(product);
+            const remove = makeButton('Quitar una unidad', () => {
+                if (quantity === 1) cart.delete(product);
+                else cart.set(product, quantity - 1);
+                updateCart();
+            }, true);
+            remove.setAttribute('aria-label', 'Quitar una unidad de ' + name);
+            row.append(remove);
+            items.append(row);
+        }
+    }
+
+    function add(product) {
+        cart.set(product, (cart.get(product) || 0) + 1);
+        updateCart();
+        byId('shopAddedName').textContent = product.dataset.title;
+        show(addedDialog);
+    }
+
+    function checkout(selection) {
+        order = [...selection];
+        byId('shopSummary').textContent = order.map(([product, quantity]) =>
+            quantity + ' × ' + product.dataset.title).join(', ');
+        show(orderDialog);
+    }
+
+    for (const product of products) {
+        const actions = document.createElement('div');
+        actions.className = 'shop-actions';
+        actions.append(
+            makeButton('Añadir al carrito', () => add(product), true),
+            makeButton('Comprar ahora', () => checkout([[product, 1]]))
+        );
+        product.after(actions);
+        product.addEventListener('click', () => { selectedProduct = product; });
+    }
+
+    const detailsBuy = byId('modalWhatsApp');
+    const closeDetails = () => byId('modalClose').click();
+    detailsBuy.addEventListener('click', event => {
+        event.preventDefault();
+        closeDetails();
+        checkout([[selectedProduct, 1]]);
+    });
+    detailsBuy.textContent = 'Comprar ahora';
+    const detailsActions = document.createElement('div');
+    detailsActions.className = 'shop-actions';
+    detailsActions.append(makeButton('Añadir al carrito', () => {
+        closeDetails();
+        add(selectedProduct);
+    }, true));
+    detailsBuy.before(detailsActions);
+
+    document.querySelectorAll('[data-shop-close]').forEach(button =>
+        button.addEventListener('click', () => button.closest('dialog').close()));
+    byId('shopCart').addEventListener('click', () => show(cartDialog));
+    byId('shopGoCart').addEventListener('click', () => show(cartDialog));
+    byId('shopCheckout').addEventListener('click', () => checkout(cart));
+    const aether = products.find(product => product.dataset.title === 'AETHER');
+    byId('shopPromoBuy').addEventListener('click', () => checkout([[aether, 1]]));
+
+    byId('shopForm').addEventListener('submit', event => {
+        event.preventDefault();
+        if (!event.submitter || order.length === 0) return;
+        const data = new FormData(event.currentTarget);
+        const lines = order.map(([product, quantity]) =>
+            quantity + ' × ' + product.dataset.title + ' · ' + price(product));
+        const message = [
+            'Hola, quiero hacer un pedido en ZIRQELON.',
+            '', ...lines, '',
+            'Nombre: ' + data.get('nombre').trim(),
+            'Ciudad: ' + data.get('ciudad').trim(),
+            'Teléfono: ' + data.get('telefono').trim()
+        ].join('\n');
+        window.location.assign('https://wa.me/' + event.submitter.value + '?text=' + encodeURIComponent(message));
+    });
+    updateCart();
+    show(byId('shopPromo'));
+})();
+</script>
 </body>
 </html>
