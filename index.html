@@ -1442,15 +1442,21 @@ button {
     </div>
 </div>
 
-<script src="catalogo.js"></script>
+<script src="db-config.js?v=2"></script>
+<script src="db.js?v=2"></script>
+<script src="catalogo.js?v=2"></script>
 <script>
 window.zirqelonCatalogReady = window.ZirqelonCatalog ? window.ZirqelonCatalog.load().then(data => {
     window.ZirqelonCatalog.renderStore(data);
     return true;
-}).catch(error => { console.warn('Catálogo: se mantienen los productos originales.', error); return false; }) : Promise.resolve(false);
+}).catch(() => { 
+    const grid=document.querySelector('.services-grid');
+    if(grid){const message=document.createElement('p');message.textContent='Catálogo temporalmente sin actualizar. Confirma los precios por WhatsApp antes de realizar un pedido.';message.style.cssText='color:#bef264;margin:10px 0 20px;text-align:center';message.setAttribute('role','status');grid.before(message);}
+    return false;
+}) : Promise.resolve(false);
 
 (async () => {
-await window.zirqelonCatalogReady;
+const catalogLoaded = await window.zirqelonCatalogReady;
 /* AÑO */
 
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -1485,7 +1491,7 @@ document.querySelectorAll(".product-open").forEach(button => {
     button.addEventListener("click", () => {
         modalTitle.textContent = button.dataset.title;
         modalDescription.textContent = button.dataset.description;
-        modalPrice.textContent = button.dataset.price;
+        modalPrice.textContent = catalogLoaded ? button.dataset.price : 'Consulta el precio actualizado por WhatsApp.';
 
         const projectImage = button.closest(".service-card").querySelector(".service-image img");
         modalMainImage.replaceChildren();
@@ -1581,7 +1587,7 @@ document.addEventListener("keydown", event => {
     }
 
     function price(product) {
-        return product.dataset.orderPrice || (product.dataset.title === 'AETHER' && !catalogLoaded ? 'S/ 2,700' : product.dataset.price);
+        return catalogLoaded ? (product.dataset.orderPrice || product.dataset.price) : 'Consultar precio actualizado';
     }
 
     function makeStepper(change) {
@@ -1729,7 +1735,7 @@ document.addEventListener("keydown", event => {
     byId('shopCart').addEventListener('click', () => show(cartDialog));
     byId('shopGoCart').addEventListener('click', () => show(cartDialog));
     byId('shopCheckout').addEventListener('click', () => checkout(cart));
-    const featured = catalogLoaded ? products.find(product => product.dataset.featured === 'true') : products.find(product => product.dataset.title === 'AETHER');
+    const featured = catalogLoaded ? products.find(product => product.dataset.featured === 'true') : null;
     if (featured) {
         if (catalogLoaded) window.ZirqelonCatalog.renderPromo(featured);
         byId('shopPromoBuy').addEventListener('click', () => checkout([[featured, 1]]));

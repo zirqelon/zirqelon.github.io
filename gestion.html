@@ -14,13 +14,38 @@ main{max-width:1150px;padding:34px 20px 80px;margin:auto}h1,h2,h3,p{margin:0}h1{
 .layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px;align-items:start}.panel{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}.section-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.items{display:flex;flex-direction:column;gap:10px}.item{display:grid;grid-template-columns:66px 1fr auto;align-items:center;gap:12px;background:#08140f;border:1px solid var(--line);padding:10px;border-radius:8px}.item img{width:66px;height:58px;object-fit:cover;border-radius:5px;background:#0b1713}.item-copy{min-width:0}.item-copy strong{display:block;overflow-wrap:anywhere}.item-copy small{color:var(--muted);display:block;overflow-wrap:anywhere}.item-actions{display:flex;flex-direction:column;gap:7px}.item.hidden-product{opacity:.65}.action{display:inline-flex;justify-content:center;align-items:center;min-height:42px;border-radius:7px;padding:9px 13px;background:var(--green);color:#04120b;font-weight:700;border:1px solid var(--green);text-align:center;text-decoration:none}.secondary{background:#102b20;border:1px solid #3a6653;color:var(--text)}.danger{background:transparent;border-color:#704446;color:#fca5a5}.small{min-height:34px;font-size:12px;padding:5px 10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions>*{flex-grow:1}
 label{display:block;font-size:13px;color:var(--muted);margin:13px 0 4px}input:not([type=checkbox]),textarea{display:block;width:100%;min-width:0;background:#07100e;border:1px solid #35604e;border-radius:6px;padding:10px;color:var(--text)}textarea{resize:vertical;min-height:70px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{display:flex;align-items:center;gap:8px;margin:13px 0;color:var(--text)}input[type=checkbox]{width:17px;height:17px;accent-color:var(--green)}fieldset{border:1px solid var(--line);border-radius:8px;margin:15px 0;padding:12px}legend{font-weight:600;color:var(--lime);padding:0 7px}.status{margin-bottom:18px;padding:12px 14px;border-radius:8px;background:#10261d;border:1px solid var(--line);color:var(--text);overflow-wrap:anywhere}.status.error{border-color:#944f50;background:#2b1618;color:#fecaca}.status[hidden],fieldset[hidden],.panel[hidden],.action[hidden]{display:none}.publish{margin-top:20px}.publish p{font-size:13px;line-height:1.6;margin-top:8px;color:var(--muted)}.publish .actions{margin-top:16px}.badge{font-size:11px;color:var(--lime);white-space:nowrap}.draft-pill{font-size:12px;color:var(--lime)}
 @media(max-width:760px){main{padding:24px 14px 60px}.layout{grid-template-columns:1fr}.metrics{gap:7px}.metric{padding:12px 8px}.metric strong{font-size:22px}.metric span{font-size:11px}.panel{padding:14px}.item{grid-template-columns:52px 1fr auto;gap:8px}.item img{width:52px;height:52px}.item-copy strong{font-size:13px}header{padding:12px 14px}.two{grid-template-columns:1fr}.heading .action{width:100%}}
+
+[hidden]{display:none!important}.login-card{max-width:420px;margin:clamp(30px,10vh,110px) auto;padding:28px}.login-card h1{font-size:27px}.login-card .muted{margin:8px 0 15px}.login-card .action{width:100%;margin-top:16px}.login-card .status{margin:15px 0 0}.heading-buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.heading-buttons .action{min-width:125px}
 </style>
 </head>
 <body>
 <header><a href="./" aria-label="ZIRQELON inicio"><img src="logo.png" alt="ZIRQELON"></a><a href="./">← Volver a la web</a></header>
 <main>
-    <div class="heading"><div><h1>Panel de control</h1><p class="muted">Gestiona los productos, servicios y promociones de ZIRQELON.</p></div><button class="action" type="button" id="newProduct">+ Nuevo producto</button></div>
-    <div class="metrics"><div class="metric"><strong id="totalProducts">—</strong><span>Productos</span></div><div class="metric"><strong id="activeProducts">—</strong><span>Publicables</span></div><div class="metric"><strong id="promoProducts">—</strong><span>Promociones</span></div></div>
+    <section id="loginPanel" class="panel login-card" aria-labelledby="loginTitle">
+        <h1 id="loginTitle">Acceso de administrador</h1>
+        <p class="muted">Introduce tu contraseña del panel de ZIRQELON.</p>
+        <form id="loginForm">
+            <label for="adminPassword">Contraseña</label>
+            <input id="adminPassword" type="password" autocomplete="current-password" required maxlength="256">
+            <button class="action" id="loginButton" type="submit">Entrar</button>
+            <button class="action secondary" id="recoverButton" type="button">Crear o recuperar clave</button>
+        </form>
+        <div id="loginStatus" class="status" role="status" hidden></div>
+    </section>
+    <section id="recoveryPanel" class="panel login-card" hidden>
+        <h1>Configurar contraseña</h1>
+        <form id="recoveryForm">
+            <label for="newPassword">Nueva contraseña (mínimo 10 caracteres)</label>
+            <input id="newPassword" type="password" autocomplete="new-password" minlength="10" maxlength="256" required>
+            <label for="confirmPassword">Repite la contraseña</label>
+            <input id="confirmPassword" type="password" autocomplete="new-password" minlength="10" maxlength="256" required>
+            <button class="action" id="savePassword" type="submit">Guardar contraseña</button>
+        </form>
+        <div id="recoveryStatus" class="status" role="status" hidden></div>
+    </section>
+    <section id="dashboard" hidden>
+    <div class="heading"><div><h1>Panel de control</h1><p class="muted">Gestiona los productos, servicios y promociones de ZIRQELON.</p></div><div class="heading-buttons"><button class="action" type="button" id="newProduct">+ Nuevo producto</button><button class="action secondary" type="button" id="logoutButton">Cerrar sesión</button></div></div>
+    <div class="metrics"><div class="metric"><strong id="totalProducts">—</strong><span>Productos</span></div><div class="metric"><strong id="activeProducts">—</strong><span>Visibles</span></div><div class="metric"><strong id="promoProducts">—</strong><span>Promociones</span></div></div>
     <div id="status" class="status" role="status">Cargando catálogo publicado…</div>
     <div class="layout">
         <section class="panel" aria-labelledby="catalogHeading"><div class="section-top"><h2 id="catalogHeading">Catálogo</h2><span class="draft-pill" id="draftState"></span></div><div class="items" id="productRows"></div></section>
@@ -33,7 +58,9 @@ label{display:block;font-size:13px;color:var(--muted);margin:13px 0 4px}input:no
                 <label for="description">Descripción completa</label><textarea id="description" maxlength="2000" required></textarea>
                 <label for="priceText">Precio o cotización (texto)</label><input id="priceText" maxlength="120" placeholder="Desde S/ 400" required>
                 <label for="image">Imagen (archivo del repositorio o URL HTTPS)</label><input id="image" maxlength="800" placeholder="aether-glasses.png" required>
-                <a class="muted" href="https://github.com/zirqelon/zirqelon.github.io/upload/main" target="_blank" rel="noopener">Subir una nueva imagen en GitHub ↗</a>
+                <label for="imageFile">O selecciona una foto (JPG, PNG o WebP, máx. 5 MB)</label>
+                <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+                <button type="button" id="uploadImage" class="action secondary">Subir foto a Supabase</button>
                 <label for="alt">Texto alternativo de imagen</label><input id="alt" maxlength="120" required>
                 <label class="check"><input type="checkbox" id="active" checked> Mostrar en la web</label>
                 <label class="check"><input type="checkbox" id="usePromo"> Aplicar promoción</label>
@@ -47,17 +74,19 @@ label{display:block;font-size:13px;color:var(--muted);margin:13px 0 4px}input:no
     </div>
     <section class="panel publish" aria-labelledby="publishHeading">
         <h2 id="publishHeading">Publicar cambios</h2>
-        <p>Los cambios del panel se guardan como borrador local. Para que todos los visitantes los vean, copia el catálogo y guárdalo en el editor protegido de GitHub con tu cuenta de ZIRQELON. No se solicita ni se almacena tu contraseña aquí.</p>
+        <p>Los cambios se preparan en el panel. Pulsa Publicar cambios para actualizar el catálogo de la página de ZIRQELON para todos los visitantes.</p>
         <div class="actions">
-            <button class="action" id="copyCatalog" type="button">1. Copiar catálogo</button>
-            <a class="action secondary" href="https://github.com/zirqelon/zirqelon.github.io/edit/main/catalogo.json" target="_blank" rel="noopener">2. Abrir editor de GitHub ↗</a>
+            <button class="action" id="publishCatalog" type="button">Publicar cambios</button>
             <button class="action secondary" id="downloadCatalog" type="button">Descargar respaldo</button>
             <button class="action danger" type="button" id="resetDraft">Descartar borrador</button>
         </div>
-        <p>En GitHub reemplaza el contenido del archivo <strong>catalogo.json</strong> por el que copiaste y pulsa <strong>Commit changes</strong>. GitHub Pages actualizará la página.</p>
+        <p>Solo una sesión de administrador autorizada puede publicar. Los borradores sin publicar se pierden al cerrar o recargar esta página.</p>
     </section>
+</section>
 </main>
-<script src="catalogo.js"></script>
-<script src="gestion.js"></script>
+<script src="db-config.js?v=2"></script>
+<script src="db.js?v=2"></script>
+<script src="catalogo.js?v=2"></script>
+<script src="gestion.js?v=2"></script>
 </body>
 </html>

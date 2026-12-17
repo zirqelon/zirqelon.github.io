@@ -40,13 +40,8 @@
         return {version:1,products};
     }
     async function load() {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 4500);
-        try {
-            const r = await fetch('catalogo.json',{cache:'no-store',signal:controller.signal});
-            if (!r.ok) throw new Error('No se pudo cargar el catálogo publicado.');
-            return validate(await r.json());
-        } finally { clearTimeout(timeout); }
+        if(!window.ZirqelonDB)throw new Error('No se pudo conectar al catálogo.');
+        return validate(await window.ZirqelonDB.loadPublic());
     }
     function node(tag,css,text) {
         const n=document.createElement(tag); if(css)n.className=css; if(text!==undefined)n.textContent=text; return n;
