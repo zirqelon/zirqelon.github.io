@@ -1182,6 +1182,13 @@ button {
 .shop-items li { display: flex; flex-direction: column; gap: 10px; }
 .shop-items .quantity-control { margin-top: 2px; }
 .shop-items .quantity-stepper button { margin: 0; }
+.cart-row-name { overflow-wrap: anywhere; line-height: 1.45; font-weight: 700; }
+.cart-row-controls { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.cart-row-controls .quantity-control { flex: 0 1 auto; }
+.shop-items .cart-remove { margin: 0; min-height: 44px; border: 1px solid rgba(248,113,113,.55); background: #321d20; color: #fecaca; }
+.shop-items .cart-remove:hover { background: #4a2428; }
+#shopCheckout { margin-top: 1rem; }
+#shopCheckout[hidden] { display: none; }
 .footer { padding-bottom: 85px; }
 @media (max-width: 1050px) and (min-width: 761px) {
     .navbar { padding-inline: 4%; }
@@ -1647,10 +1654,17 @@ document.addEventListener("keydown", event => {
         for (const [product, quantity] of cart) {
             const row = document.createElement('li');
             const name = document.createElement('span');
+            name.className = 'cart-row-name';
             name.textContent = product.dataset.title + ' · ' + price(product);
+            const controls = document.createElement('div');
+            controls.className = 'cart-row-controls';
             const stepper = makeStepper(delta => setCart(product, Math.max(0, Math.min(maxQuantity, (cart.get(product) || 0) + delta))));
-            stepper.render(product, quantity);
-            row.append(name, stepper.root);
+            stepper.render(product, quantity, 0, 'Cantidad en carrito');
+            const remove = makeButton('Eliminar', () => setCart(product, 0), true);
+            remove.classList.add('cart-remove');
+            remove.setAttribute('aria-label', 'Eliminar ' + product.dataset.title + ' del carrito');
+            controls.append(stepper.root, remove);
+            row.append(name, controls);
             items.append(row);
         }
     }
