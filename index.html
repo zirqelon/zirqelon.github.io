@@ -6,7 +6,82 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07100e">
-<title>ZIRQELON | El futuro comienza aquí</title>
+<title>ZIRQELON | Páginas web e IA en Cajamarca y el mundo</title>
+<meta name="description" content="ZIRQELON desarrolla páginas web para negocios y NEXO, asistente virtual con IA por voz y texto. Desde Cajamarca, Perú, ofrecemos servicios a nivel internacional.">
+<meta name="keywords" content="páginas web Cajamarca, diseño web Perú, desarrollo web para negocios, asistentes virtuales IA, desarrollo web internacional, inteligencia artificial para negocios, NEXO, ZIRQELON">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zirqelon.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="ZIRQELON">
+<meta property="og:title" content="ZIRQELON | Páginas web e IA en Cajamarca y el mundo">
+<meta property="og:description" content="ZIRQELON desarrolla páginas web para negocios y NEXO, asistente virtual con IA por voz y texto. Desde Cajamarca, Perú, ofrecemos servicios a nivel internacional.">
+<meta property="og:url" content="https://zirqelon.github.io/">
+<meta property="og:image" content="https://zirqelon.github.io/logo.png">
+<meta property="og:image:alt" content="Logo de ZIRQELON">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ZIRQELON | Páginas web e IA en Cajamarca y el mundo">
+<meta name="twitter:description" content="ZIRQELON desarrolla páginas web para negocios y NEXO, asistente virtual con IA por voz y texto. Desde Cajamarca, Perú, ofrecemos servicios a nivel internacional.">
+<meta name="twitter:image" content="https://zirqelon.github.io/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://zirqelon.github.io/#zirqelon",
+  "name": "ZIRQELON",
+  "url": "https://zirqelon.github.io/",
+  "logo": "https://zirqelon.github.io/logo.png",
+  "description": "ZIRQELON desarrolla páginas web para negocios y NEXO, asistente virtual con IA por voz y texto. Desde Cajamarca, Perú, ofrecemos servicios a nivel internacional.",
+  "telephone": "+51987822032",
+  "email": "zirqelon@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Cajamarca",
+    "addressRegion": "Cajamarca",
+    "addressCountry": "PE"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Cajamarca"
+    },
+    {
+      "@type": "Country",
+      "name": "Perú"
+    },
+    "Todo el mundo"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicios tecnológicos",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Creación de páginas web para negocios",
+          "areaServed": [
+            "Perú",
+            "Todo el mundo"
+          ]
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "NEXO: asistente virtual con inteligencia artificial",
+          "description": "Asistente virtual con respuestas por voz y texto las 24 horas.",
+          "areaServed": [
+            "Perú",
+            "Todo el mundo"
+          ]
+        }
+      }
+    ]
+  }
+}
+</script>
 
 <style>
 :root {
@@ -1056,6 +1131,77 @@ button {
 .shop-items { list-style:none; }
 .shop-items li { padding:.65rem 0; border-bottom:1px solid #28654c; }
 .shop-items button { margin-left:.5rem; }
+
+/* ZIRQELON: SEO visible y controles de compra */
+.hero .seo-heading {
+    font-size: clamp(25px, 3.4vw, 45px);
+    letter-spacing: .02em;
+    line-height: 1.18;
+    max-width: 850px;
+    margin: 0 0 16px;
+}
+.seo-intro {
+    color: var(--muted); line-height: 1.65; max-width: 690px;
+    font-size: 15px; margin-bottom: 32px;
+}
+.hero .portal-with-name { margin-bottom: 18px; }
+.hero .portal { margin-bottom: 0; }
+.product-open {
+    position: absolute; inset: 0; z-index: 1; width: 100%;
+    background: transparent; border: 0; border-radius: 9px; cursor: pointer;
+}
+.product-open:focus-visible { outline: 2px solid var(--lime); outline-offset: -3px; }
+.shop-actions {
+    position: relative; z-index: 2; display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem;
+    align-items: stretch; margin-top: .8rem;
+}
+.shop-actions > .quantity-control { grid-column: 1 / -1; }
+.shop-actions > .shop-button { min-height: 44px; }
+.quantity-control { display: flex; flex-direction: column; gap: 6px; }
+.quantity-label { color: var(--muted); font-size: 12px; }
+.quantity-stepper {
+    display: inline-grid; grid-template-columns: 44px minmax(52px, 66px) 44px;
+    align-items: center; align-self: flex-start; border: 1px solid rgba(16,185,129,.4);
+    border-radius: 7px; overflow: hidden; background: #0b1713;
+}
+.quantity-stepper button {
+    min-height: 44px; border: 0; background: #193929; color: var(--white);
+    font-size: 22px; cursor: pointer;
+}
+.quantity-stepper button:disabled { opacity: .45; cursor: not-allowed; }
+.quantity-stepper output { text-align: center; color: var(--white); font-weight: bold; }
+.shop-button:focus-visible, .quantity-stepper button:focus-visible { outline: 2px solid var(--lime); outline-offset: -3px; }
+.shop-button:disabled { opacity: .5; cursor: not-allowed; }
+.shop-cart {
+    left: 14px; right: auto; bottom: calc(14px + env(safe-area-inset-bottom));
+    z-index: 150; min-height: 44px;
+}
+.modal-info .shop-actions { grid-template-columns: minmax(0, 1fr); }
+.modal-info .modal-whatsapp { display: flex; width: 100%; margin-top: 0; }
+.shop-items li { display: flex; flex-direction: column; gap: 10px; }
+.shop-items .quantity-control { margin-top: 2px; }
+.shop-items .quantity-stepper button { margin: 0; }
+.portfolio { padding: 75px 8%; max-width: 1450px; margin: auto; }
+.portfolio .section-header { margin-bottom: 30px; }
+.portfolio-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.portfolio-links a { display: flex; flex-direction: column; padding: 20px; gap: 10px;
+    background: var(--panel); border: 1px solid rgba(16,185,129,.2); border-radius: 9px; font-weight: bold; }
+.portfolio-links a span { color: var(--green); font-size: 13px; overflow-wrap: anywhere; }
+.footer { padding-bottom: 85px; }
+@media (max-width: 1050px) and (min-width: 761px) {
+    .navbar { padding-inline: 4%; }
+    .nav-links { gap: 16px; }
+}
+@media (max-width: 760px) {
+    .hero { padding-top: 95px; padding-bottom: 75px; }
+    .hero .seo-heading { font-size: clamp(23px, 6vw, 32px); }
+    .seo-intro { font-size: 13px; margin-bottom: 22px; }
+    .portfolio { padding: 55px 5%; }
+    .portfolio-links { grid-template-columns: 1fr; }
+    .shop-actions { grid-template-columns: minmax(0, 1fr); }
+    .footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+}
 </style>
 </head>
 
@@ -1071,6 +1217,7 @@ button {
     <nav class="nav-links" id="navLinks">
         <a href="#inicio">Inicio</a>
         <a href="#servicios">Tecnologías</a>
+        <a href="#portafolio">Portafolio</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#contacto">Contacto</a>
         <a href="#servicios" class="nav-button">Explorar proyectos</a>
@@ -1112,6 +1259,8 @@ button {
         <span class="portal-word">ELON</span>
     </div>
 
+    <h1 class="seo-heading">Páginas web e inteligencia artificial para el mundo</h1>
+    <p class="seo-intro">Creamos páginas web para negocios y desarrollamos NEXO, un asistente virtual con IA que responde por voz y texto las 24 horas. Desde Cajamarca, Perú, atendemos a clientes de todo el país y del mundo de forma remota.</p>
     <a href="#servicios" class="hero-scroll">DESCUBRIR ↓</a>
 </section>
 
@@ -1121,7 +1270,7 @@ button {
 
     <div class="section-header">
         
-        <h2>Tecnología sin <span>límites</span></h2>
+        <h2>Desarrollo web, NEXO y <span>soluciones tecnológicas para negocios</span></h2>
         <p>
            Desarrollamos soluciones tecnológicas diseñadas para simplificar tu día a día.
         </p>
@@ -1143,12 +1292,10 @@ button {
                    Lentes inteligentes: la potencia de un asistente virtual en una montura ligera, elegante y lista para tu día a día.
 
                 </p>
-                <button class="explore-button"
+                <button type="button" class="product-open" aria-label="Ver detalles de AETHER"
                     data-title="AETHER"
                     data-description="AETHER son unos lentes inteligentes que te haran la vida más facil, te guiaran en tus aventuras, te mostraran guiones, traduciran idiomas y te daran respuestas impulsadas por inteligencia artificial."
-                    data-price="Gran descuento · Antes S/ 2,800 · Ahora S/ 2,700 · Ahorra S/ 100" data-message="Hola, quiero información y realizar un pedido de AETHER.">
-                    Explorar →
-                </button>
+                    data-price="Gran descuento · Antes S/ 2,800 · Ahora S/ 2,700 · Ahorra S/ 100" data-message="Hola, quiero información y realizar un pedido de AETHER."> </button>
             </div>
         </article>
 
@@ -1162,15 +1309,13 @@ button {
             <div class="service-content">
                 <h3>Inteligencias artificiales personalizadas</h3>
                 <p>
-                    Asistentes inteligentes capaces de ayudarte a organizar,
+                    NEXO y asistentes inteligentes para organizar,
                     automatizar y mejorar tareas.
                 </p>
-                <button class="explore-button"
+                <button type="button" class="product-open" aria-label="Ver detalles de IA PERSONALIZADAS"
                     data-title="IA PERSONALIZADAS"
-                    data-description="Creamos asistentes de inteligencia artificial adaptados a diferentes necesidades. Pueden integrar conversación, voz, automatización, información y herramientas digitales."
-                    data-price="Desde S/2,500. Obten tu cotizaciòn personalizada" data-message="Hola, quiero solicitar información sobre una inteligencia artificial personalizada.">
-                    Explorar →
-                </button>
+                    data-description="Desarrollamos NEXO y asistentes de inteligencia artificial adaptados a diferentes necesidades. Pueden integrar conversación por voz y texto, automatización, información y herramientas digitales."
+                    data-price="Desde S/2,500. Obten tu cotizaciòn personalizada" data-message="Hola, quiero solicitar información sobre una inteligencia artificial personalizada."> </button>
             </div>
         </article>
 
@@ -1187,12 +1332,10 @@ button {
                     Experiencias digitales modernas, adaptables a dispositivos
                     y diseñadas para representar proyectos y negocios.
                 </p>
-                <button class="explore-button"
+                <button type="button" class="product-open" aria-label="Ver detalles de PÁGINAS WEB"
                     data-title="PÁGINAS WEB"
                     data-description="Diseño y desarrollo de páginas web con interfaces modernas, adaptación a celulares, secciones personalizadas y una identidad visual propia."
-                    data-price="Desde S/400. Obten tu cotizacion perzonalizada" data-message="Hola, quiero solicitar una página web.">
-                    Explorar →
-                </button>
+                    data-price="Desde S/400. Obten tu cotizacion perzonalizada" data-message="Hola, quiero solicitar una página web."> </button>
             </div>
         </article>
 
@@ -1209,15 +1352,25 @@ button {
                     Soluciones tecnológicas orientadas a la protección,
                     privacidad y seguridad de sistemas digitales.
                 </p>
-                <button class="explore-button"
+                <button type="button" class="product-open" aria-label="Ver detalles de SEGURIDAD AVANZADA"
                     data-title="SEGURIDAD AVANZADA"
                     data-description="Exploramos soluciones de seguridad tecnológica, protección de sistemas, buenas prácticas de privacidad y herramientas para mejorar la seguridad digital."
-                    data-price="Paquetes personalizados desde S/280" data-message="Hola, quiero información sobre seguridad avanzada.">
-                    Explorar →
-                </button>
+                    data-price="Paquetes personalizados desde S/280" data-message="Hola, quiero información sobre seguridad avanzada."> </button>
             </div>
         </article>
 
+    </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section class="portfolio" id="portafolio">
+    <div class="section-header">
+        <h2>Portafolio de <span>ZIRQELON</span></h2>
+        <p>Conoce los sitios web de nuestro portafolio.</p>
+    </div>
+    <div class="portfolio-links">
+        <a href="https://sanbenito.pe/" target="_blank" rel="noopener">San Benito <span>sanbenito.pe ↗</span></a>
+        <a href="https://innovatec-eye.com/" target="_blank" rel="noopener">Innovatec Eye <span>innovatec-eye.com ↗</span></a>
     </div>
 </section>
 
@@ -1239,6 +1392,7 @@ button {
         <div class="footer-brand">
             <h3>ZIRQ<span>ELON</span></h3>
             <p>El futuro comienza aquí.</p>
+            <p>Cajamarca, Perú · Atención nacional e internacional. <span lang="en">Remote services worldwide.</span></p>
         </div>
 
         <div class="footer-links contact-links">
@@ -1278,8 +1432,7 @@ button {
                 <h2 id="modalTitle">Proyecto</h2>
                 <p id="modalDescription"></p>
                 <div class="modal-price" id="modalPrice"></div>
-                <a class="modal-whatsapp" id="modalWhatsApp" href="https://wa.me/51987822032"
-                   target="_blank" rel="noopener">Pedir por WhatsApp →</a>
+                <div id="modalPurchase"></div>
             </div>
         </div>
 
@@ -1316,24 +1469,19 @@ const modalDescription = document.getElementById("modalDescription");
 const modalPrice = document.getElementById("modalPrice");
 const modalClose = document.getElementById("modalClose");
 const modalMainImage = document.getElementById("modalMainImage");
-const modalWhatsApp = document.getElementById("modalWhatsApp");
 
-document.querySelectorAll(".explore-button").forEach(button => {
+document.querySelectorAll(".product-open").forEach(button => {
     button.addEventListener("click", () => {
         modalTitle.textContent = button.dataset.title;
         modalDescription.textContent = button.dataset.description;
         modalPrice.textContent = button.dataset.price;
-        const message = button.dataset.message || "Hola, quiero más información sobre sus servicios.";
-        modalWhatsApp.href = "https://wa.me/51987822032?text=" + encodeURIComponent(message);
 
         const projectImage = button.closest(".service-card").querySelector(".service-image img");
-        modalMainImage.innerHTML = "";
+        modalMainImage.replaceChildren();
         const mainImg = projectImage.cloneNode(true);
         mainImg.alt = button.dataset.title;
         modalMainImage.appendChild(mainImg);
 
-        const baseName = projectImage.getAttribute("src").replace(/\\.(png|jpg|jpeg|webp)$/i, "");
-     
         modal.classList.add("active");
         document.body.style.overflow = "hidden";
     });
@@ -1384,22 +1532,24 @@ document.addEventListener("keydown", event => {
     <p id="shopSummary"></p>
     <form class="shop-form" id="shopForm">
         <label>Nombre <input name="nombre" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
-        <label>Ciudad <input name="ciudad" autocomplete="address-level2" required maxlength="100" pattern=".*\S.*"></label>
-        <label>Teléfono <input name="telefono" type="tel" autocomplete="tel" required maxlength="25" pattern="\+?[0-9\s]{7,25}"></label>
-        <p>Elige a qué número enviar tus datos y tu pedido.</p>
-        <button class="shop-button shop-choice" type="submit" value="51987822032">WhatsApp · +51 987 822 032</button>
-        <button class="shop-button shop-choice" type="submit" value="51986788414">WhatsApp · +51 986 788 414</button>
+        <label>Ciudad y país <input name="ciudad" autocomplete="address-level2" required maxlength="100" pattern=".*\S.*"></label>
+        <label>Teléfono con código de país <input name="telefono" type="tel" autocomplete="tel" required maxlength="25" pattern="\+?[0-9\s]{7,25}"></label>
+        <p>Tu pedido se abrirá en WhatsApp para que revises y envíes el mensaje.</p>
+        <button class="shop-button shop-choice" type="submit">Enviar pedido / Send order via WhatsApp</button>
     </form>
 </dialog>
 <script>
 (() => {
     const byId = id => document.getElementById(id);
-    const products = [...document.querySelectorAll('button[data-title][data-price]')];
+    const products = [...document.querySelectorAll('.product-open[data-title][data-price]')];
     const cart = new Map();
+    const quantities = new Map(products.map(product => [product, 1]));
+    const cardControls = new Map();
     const orderDialog = byId('shopOrder');
     const cartDialog = byId('shopCartDialog');
     const addedDialog = byId('shopAdded');
     const items = byId('shopItems');
+    const maxQuantity = 99;
     let order = [];
     let selectedProduct;
 
@@ -1414,11 +1564,81 @@ document.addEventListener("keydown", event => {
 
     function show(dialog) {
         document.querySelectorAll('.shop-dialog[open]').forEach(open => open.close());
-        dialog.showModal();
+        if (!dialog.open) dialog.showModal();
     }
 
     function price(product) {
         return product.dataset.title === 'AETHER' ? 'S/ 2,700' : product.dataset.price;
+    }
+
+    function makeStepper(change) {
+        const root = document.createElement('div');
+        root.className = 'quantity-control';
+        const label = document.createElement('span');
+        label.className = 'quantity-label';
+        label.textContent = 'Cantidad';
+        const group = document.createElement('div');
+        group.className = 'quantity-stepper';
+        group.setAttribute('role', 'group');
+        const minus = document.createElement('button');
+        minus.type = 'button';
+        minus.textContent = '−';
+        const value = document.createElement('output');
+        value.setAttribute('aria-live', 'polite');
+        const plus = document.createElement('button');
+        plus.type = 'button';
+        plus.textContent = '+';
+        minus.addEventListener('click', () => change(-1));
+        plus.addEventListener('click', () => change(1));
+        group.append(minus, value, plus);
+        root.append(label, group);
+        return {
+            root,
+            render(product, quantity, minimum = 0, status = '') {
+                const name = product.dataset.title;
+                group.setAttribute('aria-label', 'Cantidad de ' + name);
+                minus.setAttribute('aria-label', 'Reducir cantidad de ' + name);
+                plus.setAttribute('aria-label', 'Aumentar cantidad de ' + name);
+                value.textContent = quantity;
+                minus.disabled = quantity <= minimum;
+                plus.disabled = quantity >= maxQuantity;
+                label.textContent = status || 'Cantidad';
+            }
+        };
+    }
+
+    function quantityOf(product) { return quantities.get(product) ?? 1; }
+    function minimumOf(product) { return cart.has(product) ? 0 : 1; }
+    function updateSelected(product, delta) {
+        quantities.set(product, Math.max(minimumOf(product), Math.min(maxQuantity, quantityOf(product) + delta)));
+        syncControls(product);
+    }
+    function updateAction(button, buy, product) {
+        const inCart = cart.get(product) || 0;
+        const qty = quantityOf(product);
+        button.textContent = inCart ? (qty === 0 ? 'Quitar del carrito' : 'Actualizar carrito') : 'Añadir al carrito';
+        buy.disabled = qty < 1;
+    }
+    function renderControls(control, product) {
+        const qty = quantityOf(product);
+        control.stepper.render(product, qty, minimumOf(product), 'Cantidad · En carrito: ' + (cart.get(product) || 0));
+        updateAction(control.add, control.buy, product);
+    }
+    function syncControls(product) {
+        if (cardControls.has(product)) renderControls(cardControls.get(product), product);
+        if (selectedProduct === product) renderControls(detailControls, product);
+    }
+
+    function setCart(product, quantity) {
+        if (quantity > 0) {
+            cart.set(product, quantity);
+            quantities.set(product, quantity);
+        } else {
+            cart.delete(product);
+            quantities.set(product, 1);
+        }
+        syncControls(product);
+        updateCart();
     }
 
     function updateCart() {
@@ -1429,59 +1649,67 @@ document.addEventListener("keydown", event => {
         items.replaceChildren();
         for (const [product, quantity] of cart) {
             const row = document.createElement('li');
-            const name = product.dataset.title;
-            row.textContent = quantity + ' × ' + name + ' · ' + price(product);
-            const remove = makeButton('Quitar una unidad', () => {
-                if (quantity === 1) cart.delete(product);
-                else cart.set(product, quantity - 1);
-                updateCart();
-            }, true);
-            remove.setAttribute('aria-label', 'Quitar una unidad de ' + name);
-            row.append(remove);
+            const name = document.createElement('span');
+            name.textContent = product.dataset.title + ' · ' + price(product);
+            const stepper = makeStepper(delta => setCart(product, Math.max(0, Math.min(maxQuantity, (cart.get(product) || 0) + delta))));
+            stepper.render(product, quantity);
+            row.append(name, stepper.root);
             items.append(row);
         }
     }
 
     function add(product) {
-        cart.set(product, (cart.get(product) || 0) + 1);
-        updateCart();
-        byId('shopAddedName').textContent = product.dataset.title;
+        const quantity = quantityOf(product);
+        const existed = cart.has(product);
+        setCart(product, quantity);
+        byId('addedTitle').textContent = quantity === 0 ? 'Producto retirado' : existed ? 'Carrito actualizado' : 'Añadido al carrito';
+        byId('shopAddedName').textContent = quantity + ' × ' + product.dataset.title;
         show(addedDialog);
     }
 
     function checkout(selection) {
-        order = [...selection];
+        order = [...selection].filter(([, quantity]) => quantity > 0);
+        if (!order.length) return;
         byId('shopSummary').textContent = order.map(([product, quantity]) =>
             quantity + ' × ' + product.dataset.title).join(', ');
         show(orderDialog);
     }
 
+    const closeDetails = () => byId('modalClose').click();
+    const modalPurchase = byId('modalPurchase');
+    const detailsBuy = makeButton('Comprar ahora', () => {
+        if (!selectedProduct || quantityOf(selectedProduct) < 1) return;
+        closeDetails();
+        checkout([[selectedProduct, quantityOf(selectedProduct)]]);
+    });
+    detailsBuy.classList.add('modal-whatsapp');
+    const detailsActions = document.createElement('div');
+    detailsActions.className = 'shop-actions';
+    const detailControls = {
+        stepper: makeStepper(delta => { if (selectedProduct) updateSelected(selectedProduct, delta); }),
+        add: makeButton('Añadir al carrito', () => { if (selectedProduct) { closeDetails(); add(selectedProduct); } }, true),
+        buy: detailsBuy
+    };
+    detailsActions.append(detailControls.stepper.root, detailControls.add, detailsBuy);
+    modalPurchase.append(detailsActions);
+
     for (const product of products) {
         const actions = document.createElement('div');
         actions.className = 'shop-actions';
-        actions.append(
-            makeButton('Añadir al carrito', () => add(product), true),
-            makeButton('Comprar ahora', () => checkout([[product, 1]]))
-        );
+        const control = {
+            stepper: makeStepper(delta => updateSelected(product, delta)),
+            add: makeButton('Añadir al carrito', () => add(product), true),
+            buy: makeButton('Comprar ahora', () => checkout([[product, quantityOf(product)]]))
+        };
+        actions.append(control.stepper.root, control.add, control.buy);
         product.after(actions);
-        product.addEventListener('click', () => { selectedProduct = product; });
+        cardControls.set(product, control);
+        renderControls(control, product);
+        product.addEventListener('click', () => {
+            selectedProduct = product;
+            renderControls(detailControls, product);
+        });
     }
-
-    const detailsBuy = byId('modalWhatsApp');
-    const closeDetails = () => byId('modalClose').click();
-    detailsBuy.addEventListener('click', event => {
-        event.preventDefault();
-        closeDetails();
-        checkout([[selectedProduct, 1]]);
-    });
-    detailsBuy.textContent = 'Comprar ahora';
-    const detailsActions = document.createElement('div');
-    detailsActions.className = 'shop-actions';
-    detailsActions.append(makeButton('Añadir al carrito', () => {
-        closeDetails();
-        add(selectedProduct);
-    }, true));
-    detailsBuy.before(detailsActions);
 
     document.querySelectorAll('[data-shop-close]').forEach(button =>
         button.addEventListener('click', () => button.closest('dialog').close()));
@@ -1493,7 +1721,7 @@ document.addEventListener("keydown", event => {
 
     byId('shopForm').addEventListener('submit', event => {
         event.preventDefault();
-        if (!event.submitter || order.length === 0) return;
+        if (order.length === 0 || !event.currentTarget.reportValidity()) return;
         const data = new FormData(event.currentTarget);
         const lines = order.map(([product, quantity]) =>
             quantity + ' × ' + product.dataset.title + ' · ' + price(product));
@@ -1501,10 +1729,10 @@ document.addEventListener("keydown", event => {
             'Hola, quiero hacer un pedido en ZIRQELON.',
             '', ...lines, '',
             'Nombre: ' + data.get('nombre').trim(),
-            'Ciudad: ' + data.get('ciudad').trim(),
+            'Ciudad y país: ' + data.get('ciudad').trim(),
             'Teléfono: ' + data.get('telefono').trim()
         ].join('\n');
-        window.location.assign('https://wa.me/' + event.submitter.value + '?text=' + encodeURIComponent(message));
+        window.location.assign('https://wa.me/51987822032?text=' + encodeURIComponent(message));
     });
     updateCart();
     show(byId('shopPromo'));
@@ -1512,3 +1740,4 @@ document.addEventListener("keydown", event => {
 </script>
 </body>
 </html>
+
