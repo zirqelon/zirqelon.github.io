@@ -97,8 +97,8 @@
     });
     $('recoverButton').addEventListener('click',async()=>{
         $('recoverButton').disabled=true;
-        try{await DB.recover();loginSay('Revisa el correo de ZIRQELON. Abre el enlace recibido para configurar o cambiar tu contraseña.');}
-        catch(e){loginSay('No se pudo enviar el enlace. Revisa la configuración de Supabase o espera unos minutos.',true);}
+        try{await DB.recover();loginSay('Solicitud de recuperación aceptada. Revisa Recibidos, Spam y Todos de tu correo ZIRQELON.');}
+        catch(e){loginSay(e.message||'No se pudo enviar el enlace. Revisa la configuración de Supabase.',true);}
         finally{$('recoverButton').disabled=false;}
     });
     function recoverySay(message,error=false){$('recoveryStatus').textContent=message;$('recoveryStatus').classList.toggle('error',error);$('recoveryStatus').hidden=false;}

@@ -19,8 +19,13 @@
         ...(rawBody!==undefined?{body:rawBody}:body===undefined?{}:{body:JSON.stringify(body)})
       });
       if(!response.ok) {
-        const error = new Error(response.status===401?'La sesión no es válida.':response.status===429?'Demasiados intentos. Espera unos minutos.':'No se pudo completar la operación.');
-        error.status=response.status; throw error;
+        let detail={};
+        try{detail=JSON.parse(await response.text());}catch{}
+        const code=String(detail.error_code||detail.code||'');
+        const reason=code==='email_address_not_authorized'?'Supabase no autoriza el envío a este correo. Revisa el equipo de la organización o su configuración SMTP.':
+          code==='over_email_send_rate_limit'||response.status===429?'Límite de correos alcanzado. Espera antes de solicitar otro enlace.':
+          response.status===401?'La sesión no es válida.':'No se pudo completar la operación en Supabase.';
+        const error=new Error(reason);error.status=response.status;error.code=code;throw error;
       }
       if(response.status===204)return null;
       const raw=await response.text();
@@ -71,7 +76,7 @@
   }
   const redirectTo='https://zirqelon.github.io/gestion.html';
   async function recover() {
-    await request('/auth/v1/otp?redirect_to='+encodeURIComponent(redirectTo),{method:'POST',body:{email:config.adminEmail,create_user:true}});
+    await request('/auth/v1/recover?redirect_to='+encodeURIComponent(redirectTo),{method:'POST',body:{email:config.adminEmail}});
   }
   async function recovery() {
     const params=new URLSearchParams(location.hash.slice(1));
