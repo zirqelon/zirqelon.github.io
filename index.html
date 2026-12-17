@@ -1202,6 +1202,9 @@ button {
     .shop-actions { grid-template-columns: minmax(0, 1fr); }
     .footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
+
+.admin-entry { display: inline-flex; padding: 9px; color: #64748b; opacity: .85; align-items:center; justify-content:center; text-decoration:none; font-size: 12px; border-radius: 4px; }
+.admin-entry:hover, .admin-entry:focus-visible { opacity:1; color:var(--lime); outline:1px solid var(--green); }
 </style>
 </head>
 
@@ -1406,7 +1409,7 @@ button {
 
     <div class="footer-bottom">
         <p>© <span id="year"></span> ZIRQELON. Todos los derechos reservados.</p>
-        <p>Construyendo el futuro.</p>
+        <p>Construyendo el futuro. <a class="admin-entry" href="gestion.html" aria-label="Administración de ZIRQELON" title="Administración" rel="nofollow">⚙</a></p>
     </div>
 
 </footer>
@@ -1439,7 +1442,15 @@ button {
     </div>
 </div>
 
+<script src="catalogo.js"></script>
 <script>
+window.zirqelonCatalogReady = window.ZirqelonCatalog ? window.ZirqelonCatalog.load().then(data => {
+    window.ZirqelonCatalog.renderStore(data);
+    return true;
+}).catch(error => { console.warn('Catálogo: se mantienen los productos originales.', error); return false; }) : Promise.resolve(false);
+
+(async () => {
+await window.zirqelonCatalogReady;
 /* AÑO */
 
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -1501,6 +1512,7 @@ modal.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeModal();
 });
+})();
 </script>
 
 <button type="button" class="shop-button shop-cart" id="shopCart">Carrito (0)</button>
@@ -1539,7 +1551,8 @@ document.addEventListener("keydown", event => {
     </form>
 </dialog>
 <script>
-(() => {
+(async () => {
+    const catalogLoaded = await window.zirqelonCatalogReady;
     const byId = id => document.getElementById(id);
     const products = [...document.querySelectorAll('.product-open[data-title][data-price]')];
     const cart = new Map();
@@ -1568,7 +1581,7 @@ document.addEventListener("keydown", event => {
     }
 
     function price(product) {
-        return product.dataset.title === 'AETHER' ? 'S/ 2,700' : product.dataset.price;
+        return product.dataset.orderPrice || (product.dataset.title === 'AETHER' && !catalogLoaded ? 'S/ 2,700' : product.dataset.price);
     }
 
     function makeStepper(change) {
@@ -1716,8 +1729,11 @@ document.addEventListener("keydown", event => {
     byId('shopCart').addEventListener('click', () => show(cartDialog));
     byId('shopGoCart').addEventListener('click', () => show(cartDialog));
     byId('shopCheckout').addEventListener('click', () => checkout(cart));
-    const aether = products.find(product => product.dataset.title === 'AETHER');
-    byId('shopPromoBuy').addEventListener('click', () => checkout([[aether, 1]]));
+    const featured = catalogLoaded ? products.find(product => product.dataset.featured === 'true') : products.find(product => product.dataset.title === 'AETHER');
+    if (featured) {
+        if (catalogLoaded) window.ZirqelonCatalog.renderPromo(featured);
+        byId('shopPromoBuy').addEventListener('click', () => checkout([[featured, 1]]));
+    }
 
     byId('shopForm').addEventListener('submit', event => {
         event.preventDefault();
@@ -1735,7 +1751,7 @@ document.addEventListener("keydown", event => {
         window.location.assign('https://wa.me/51987822032?text=' + encodeURIComponent(message));
     });
     updateCart();
-    show(byId('shopPromo'));
+    if (featured) show(byId('shopPromo'));
 })();
 </script>
 </body>

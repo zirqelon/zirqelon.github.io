@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "id": "aether",
+      "title": "AETHER",
+      "detailTitle": "AETHER",
+      "teaser": "Lentes inteligentes: la potencia de un asistente virtual en una montura ligera, elegante y lista para tu día a día.",
+      "description": "AETHER son unos lentes inteligentes que te haran la vida más facil, te guiaran en tus aventuras, te mostraran guiones, traduciran idiomas y te daran respuestas impulsadas por inteligencia artificial.",
+      "priceText": "S/ 2,800",
+      "image": "aether-glasses.png",
+      "alt": "AETHER lentes inteligentes",
+      "active": true,
+      "promo": {
+        "old": 2800,
+        "current": 2700,
+        "featured": true
+      }
+    },
+    {
+      "id": "ia-personalizada",
+      "title": "Inteligencias artificiales personalizadas",
+      "detailTitle": "IA PERSONALIZADAS",
+      "teaser": "NEXO y asistentes inteligentes para organizar, automatizar y mejorar tareas.",
+      "description": "Desarrollamos NEXO y asistentes de inteligencia artificial adaptados a diferentes necesidades. Pueden integrar conversación por voz y texto, automatización, información y herramientas digitales.",
+      "priceText": "Desde S/2,500. Obten tu cotizaciòn personalizada",
+      "image": "ai-assistant.png",
+      "alt": "Asistente de inteligencia artificial",
+      "active": true,
+      "promo": null
+    },
+    {
+      "id": "paginas-web",
+      "title": "Páginas web",
+      "detailTitle": "PÁGINAS WEB",
+      "teaser": "Experiencias digitales modernas, adaptables a dispositivos y diseñadas para representar proyectos y negocios.",
+      "description": "Diseño y desarrollo de páginas web con interfaces modernas, adaptación a celulares, secciones personalizadas y una identidad visual propia.",
+      "priceText": "Desde S/400. Obten tu cotizacion perzonalizada",
+      "image": "web-design.png",
+      "alt": "Diseño y desarrollo web",
+      "active": true,
+      "promo": null
+    },
+    {
+      "id": "seguridad-avanzada",
+      "title": "Seguridad avanzada",
+      "detailTitle": "SEGURIDAD AVANZADA",
+      "teaser": "Soluciones tecnológicas orientadas a la protección, privacidad y seguridad de sistemas digitales.",
+      "description": "Exploramos soluciones de seguridad tecnológica, protección de sistemas, buenas prácticas de privacidad y herramientas para mejorar la seguridad digital.",
+      "priceText": "Paquetes personalizados desde S/280",
+      "image": "security-system.png",
+      "alt": "Seguridad tecnológica",
+      "active": true,
+      "promo": null
+    }
+  ]
+}
