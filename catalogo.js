@@ -67,12 +67,14 @@
             const imageBox=node('div','service-image');
             const img=node('img');img.src=p.image;img.alt=p.alt;img.loading='lazy';imageBox.append(img);
             const content=node('div','service-content');content.append(node('h3',null,p.title));
-            if(p.promo) {
-                const offer=node('p');offer.style.color='var(--lime)';
-                offer.append('Gran descuento · Antes ',node('del',null,money(p.promo.old)),' · Ahora ',node('strong',null,money(p.promo.current)),' · Ahorra '+money(p.promo.old-p.promo.current));
-                content.append(offer);
-            }
             content.append(node('p',null,p.teaser));
+            const price=node('p','card-price');
+            if(p.promo) {
+                price.append(node('del',null,money(p.promo.old)),' · Ahora ',node('strong',null,money(p.promo.current)),' · Ahorra '+money(p.promo.old-p.promo.current));
+            } else {
+                price.textContent=p.priceText;
+            }
+            content.append(price);
             const trigger=node('button','product-open');trigger.type='button';
             trigger.setAttribute('aria-label','Ver detalles de '+p.detailTitle);
             trigger.dataset.title=p.detailTitle;trigger.dataset.description=p.description;

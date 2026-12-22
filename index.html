@@ -1158,6 +1158,9 @@ button {
 }
 .shop-actions > .quantity-control { grid-column: 1 / -1; }
 .shop-actions > .shop-button { min-height: 44px; }
+.service-content .card-price { color: var(--lime); font-size: 16px; font-weight: 700; line-height: 1.4; margin-top: 12px; margin-bottom: 0; overflow-wrap: anywhere; }
+.service-content .card-price del { color: var(--muted); font-weight: 400; }
+.service-content .card-price strong { color: var(--lime); font-size: 18px; }
 .service-content .product-code, .modal-info .product-code {
     display: block; margin-top: 12px; color: var(--muted); font-size: 12px;
     letter-spacing: .04em; font-variant-numeric: tabular-nums; line-height: 1.5;
@@ -1292,11 +1295,11 @@ button {
 
             <div class="service-content">
                 <h3>AETHER</h3>
-                <p style="color: var(--lime)">Gran descuento · Antes <del>S/ 2,800</del> · Ahora <strong>S/ 2,700</strong> · Ahorra S/ 100</p>
                 <p>
                    Lentes inteligentes: la potencia de un asistente virtual en una montura ligera, elegante y lista para tu día a día.
 
                 </p>
+                <p class="card-price"><del>S/ 2,800</del> · Ahora <strong>S/ 2,700</strong> · Ahorra S/ 100</p>
                 <button type="button" class="product-open" aria-label="Ver detalles de AETHER"
                     data-title="AETHER" data-code="00001"
                     data-description="AETHER son unos lentes inteligentes que te haran la vida más facil, te guiaran en tus aventuras, te mostraran guiones, traduciran idiomas y te daran respuestas impulsadas por inteligencia artificial."
@@ -1316,6 +1319,7 @@ button {
                 <p>
                     Organiza, automatiza y mejora las tareas de tu negocio con inteligencia artificial.
                 </p>
+                <p class="card-price">Desde S/ 2,500. Obtén tu cotización personalizada</p>
                 <button type="button" class="product-open" aria-label="Ver detalles de Asistentes virtuales diseñados para tu negocio"
                     data-title="Asistentes virtuales diseñados para tu negocio" data-code="00002"
                     data-description="Desarrollamos asistentes virtuales con inteligencia artificial adaptados a las necesidades de tu negocio. Pueden integrar conversación por voz y texto, automatización, información y herramientas digitales."
@@ -1336,6 +1340,7 @@ button {
                     Experiencias digitales modernas, adaptables a dispositivos
                     y diseñadas para representar proyectos y negocios.
                 </p>
+                <p class="card-price">Desde S/ 500. Obtén tu cotización personalizada</p>
                 <button type="button" class="product-open" aria-label="Ver detalles de PÁGINAS WEB"
                     data-title="PÁGINAS WEB" data-code="00003"
                     data-description="Diseño y desarrollo de páginas web con interfaces modernas, adaptación a celulares, secciones personalizadas y una identidad visual propia."
@@ -1356,6 +1361,7 @@ button {
                     Soluciones tecnológicas orientadas a la protección,
                     privacidad y seguridad de sistemas digitales.
                 </p>
+                <p class="card-price">Paquetes personalizados desde S/ 280</p>
                 <button type="button" class="product-open" aria-label="Ver detalles de SEGURIDAD AVANZADA"
                     data-title="SEGURIDAD AVANZADA" data-code="00004"
                     data-description="Exploramos soluciones de seguridad tecnológica, protección de sistemas, buenas prácticas de privacidad y herramientas para mejorar la seguridad digital."
@@ -1434,7 +1440,7 @@ button {
 
 <script src="db-config.js?v=2"></script>
 <script src="db.js?v=3"></script>
-<script src="catalogo.js?v=3"></script>
+<script src="catalogo.js?v=4"></script>
 <script>
 window.zirqelonCatalogReady = window.ZirqelonCatalog ? window.ZirqelonCatalog.load().then(data => {
     window.ZirqelonCatalog.renderStore(data);
