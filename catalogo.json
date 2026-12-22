@@ -14,8 +14,10 @@
       "promo": {
         "old": 2800,
         "current": 2700,
-        "featured": true
-      }
+        "featured": true,
+        "label": "Promoción de diciembre"
+      },
+      "code": "00001"
     },
     {
       "id": "ia-personalizada",
@@ -27,7 +29,8 @@
       "image": "ai-assistant.png",
       "alt": "Asistente de inteligencia artificial",
       "active": true,
-      "promo": null
+      "promo": null,
+      "code": "00002"
     },
     {
       "id": "paginas-web",
@@ -39,7 +42,8 @@
       "image": "web-design.png",
       "alt": "Diseño y desarrollo web",
       "active": true,
-      "promo": null
+      "promo": null,
+      "code": "00003"
     },
     {
       "id": "seguridad-avanzada",
@@ -51,7 +55,9 @@
       "image": "security-system.png",
       "alt": "Seguridad tecnológica",
       "active": true,
-      "promo": null
+      "promo": null,
+      "code": "00004"
     }
-  ]
+  ],
+  "nextCode": 5
 }

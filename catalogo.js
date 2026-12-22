@@ -16,28 +16,38 @@
     }
     function validate(catalog) {
         if (!catalog || catalog.version !== 1 || !Array.isArray(catalog.products) || catalog.products.length > 200) throw new Error('Formato de catálogo inválido.');
-        const ids = new Set();
+        const ids = new Set(), codes = new Set();
+        for (const p of catalog.products) {
+            if (p?.code === undefined) continue;
+            if (typeof p.code !== 'string' || !/^\d{5}$/.test(p.code) || p.code === '00000' || codes.has(p.code)) throw new Error('Código de producto inválido o duplicado.');
+            codes.add(p.code);
+        }
+        let nextCode = Math.max(1, ...Array.from(codes, n => Number(n) + 1));
+        if (Number.isSafeInteger(catalog.nextCode) && catalog.nextCode >= nextCode && catalog.nextCode <= 100000) nextCode = catalog.nextCode;
         let featured = 0;
         const products = catalog.products.map(p => {
             if (!p || typeof p !== 'object') throw new Error('Producto inválido.');
             const id = cleanString(p.id,'identificador',80);
             if (!/^[a-z0-9-]+$/.test(id) || ids.has(id)) throw new Error('Identificador duplicado o inválido.');
             ids.add(id);
+            if (p.code === undefined && nextCode > 99999) throw new Error('No quedan códigos de producto disponibles.');
+            const code = p.code ?? String(nextCode++).padStart(5, '0');
             if (typeof p.active !== 'boolean') throw new Error('Visibilidad inválida.');
             let promo = null;
             if (p.promo !== null && p.promo !== undefined) {
                 const {old,current,featured:show} = p.promo;
                 if (![old,current].every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100000000) || old <= current || typeof show !== 'boolean') throw new Error('El precio anterior debe ser mayor al precio de oferta.');
                 promo = {old,current,featured:show};
+                if (p.promo.label !== undefined) promo.label = cleanString(p.promo.label,'nombre de promoción',80);
                 if (show && p.active) featured++;
             }
-            return {id,title:cleanString(p.title,'nombre',120),detailTitle:cleanString(p.detailTitle,'título de detalle',120),
+            return {id,code,title:cleanString(p.title,'nombre',120),detailTitle:cleanString(p.detailTitle,'título de detalle',120),
                 teaser:cleanString(p.teaser,'resumen',400),description:cleanString(p.description,'descripción',2000),
                 priceText:cleanString(p.priceText,'precio',120),image:safeImage(p.image),alt:cleanString(p.alt,'texto alternativo',120),
                 active:p.active,promo};
         });
         if (featured > 1) throw new Error('Solo una promoción puede mostrarse al entrar a la web.');
-        return {version:1,products};
+        return {version:1,nextCode,products};
     }
     async function load() {
         if(!window.ZirqelonDB)throw new Error('No se pudo conectar al catálogo.');
@@ -68,9 +78,9 @@
             trigger.dataset.title=p.detailTitle;trigger.dataset.description=p.description;
             trigger.dataset.price=p.promo?promoText(p.promo):p.priceText;
             trigger.dataset.orderPrice=p.promo?money(p.promo.current):p.priceText;
-            trigger.dataset.image=p.image;
+            trigger.dataset.image=p.image; trigger.dataset.code=p.code;
             if(p.promo) {
-                trigger.dataset.featured=String(p.promo.featured);
+                trigger.dataset.featured=String(p.promo.featured); if(p.promo.label)trigger.dataset.promoLabel=p.promo.label;
                 trigger.dataset.old=String(p.promo.old); trigger.dataset.current=String(p.promo.current);
             }
             content.append(trigger);card.append(imageBox,content);cards.push(card);
@@ -80,7 +90,7 @@
     }
     function renderPromo(p) {
         const dialog=document.getElementById('shopPromo'), image=dialog.querySelector('img'), paragraphs=dialog.querySelectorAll('p'),old=Number(p.dataset.old),current=Number(p.dataset.current);
-        document.getElementById('promoTitle').textContent='¡Gran descuento en '+p.dataset.title+'!';
+        document.getElementById('promoTitle').textContent=p.dataset.promoLabel ? p.dataset.promoLabel+' · '+p.dataset.title : '¡Gran descuento en '+p.dataset.title+'!';
         image.src=p.dataset.image;image.alt=p.dataset.title;
         paragraphs[0].replaceChildren('Antes ',node('del',null,money(old)),' · Ahora ',node('strong',null,money(current)));
         paragraphs[1].textContent='Ahorras '+money(old-current);

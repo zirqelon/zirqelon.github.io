@@ -25,7 +25,8 @@
             const name=document.createElement('strong');name.textContent=p.title;
             const price=document.createElement('small');price.textContent=labelPrice(p);
             const state=document.createElement('small');state.textContent=p.active?'Visible':'Oculto';
-            copy.append(name,price,state);
+            const code=document.createElement('small');code.textContent='Código: '+p.code;
+            copy.append(name,code,price,state);
             const actions=document.createElement('div');actions.className='item-actions';
             actions.append(button('Editar',()=>openEditor(p.id)),button(p.active?'Ocultar':'Mostrar',()=>toggle(p.id)),button('Quitar',()=>remove(p.id),'danger'));
             row.append(im,copy,actions);$('productRows').append(row);
@@ -59,6 +60,8 @@
         event.preventDefault();
         try{requireReady();const next=clone(draft);
             const p={id:editing||('producto-'+crypto.randomUUID()),title:$('name').value.trim(),detailTitle:$('detailTitle').value.trim(),teaser:$('teaser').value.trim(),description:$('description').value.trim(),priceText:$('priceText').value.trim(),image:$('image').value.trim(),alt:$('alt').value.trim(),active:$('active').checked,promo:$('usePromo').checked?{old:Number($('oldPrice').value),current:Number($('newPrice').value),featured:$('featurePromo').checked}:null};
+            const previous=next.products.find(x=>x.id===p.id);
+            if(previous){p.code=previous.code;if(p.promo&&previous.promo?.label)p.promo.label=previous.promo.label;}
             if(p.promo?.featured&&p.active)for(const q of next.products)if(q.id!==p.id&&q.promo)q.promo.featured=false;
             const i=next.products.findIndex(x=>x.id===p.id);if(i<0)next.products.push(p);else next.products[i]=p;
             update(next,'Producto guardado.');openEditor(p.id);

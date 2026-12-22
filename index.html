@@ -1158,6 +1158,10 @@ button {
 }
 .shop-actions > .quantity-control { grid-column: 1 / -1; }
 .shop-actions > .shop-button { min-height: 44px; }
+.service-content .product-code, .modal-info .product-code {
+    display: block; margin-top: 12px; color: var(--muted); font-size: 12px;
+    letter-spacing: .04em; font-variant-numeric: tabular-nums; line-height: 1.5;
+}
 .quantity-control { display: flex; flex-direction: column; gap: 6px; }
 .quantity-label { color: var(--muted); font-size: 12px; }
 .quantity-stepper {
@@ -1294,7 +1298,7 @@ button {
 
                 </p>
                 <button type="button" class="product-open" aria-label="Ver detalles de AETHER"
-                    data-title="AETHER"
+                    data-title="AETHER" data-code="00001"
                     data-description="AETHER son unos lentes inteligentes que te haran la vida más facil, te guiaran en tus aventuras, te mostraran guiones, traduciran idiomas y te daran respuestas impulsadas por inteligencia artificial."
                     data-price="Gran descuento · Antes S/ 2,800 · Ahora S/ 2,700 · Ahorra S/ 100" data-message="Hola, quiero información y realizar un pedido de AETHER."> </button>
             </div>
@@ -1313,7 +1317,7 @@ button {
                     Organiza, automatiza y mejora las tareas de tu negocio con inteligencia artificial.
                 </p>
                 <button type="button" class="product-open" aria-label="Ver detalles de Asistentes virtuales diseñados para tu negocio"
-                    data-title="Asistentes virtuales diseñados para tu negocio"
+                    data-title="Asistentes virtuales diseñados para tu negocio" data-code="00002"
                     data-description="Desarrollamos asistentes virtuales con inteligencia artificial adaptados a las necesidades de tu negocio. Pueden integrar conversación por voz y texto, automatización, información y herramientas digitales."
                     data-price="Desde S/2,500. Obten tu cotizaciòn personalizada" data-message="Hola, quiero solicitar información sobre un asistente virtual para mi negocio."> </button>
             </div>
@@ -1333,7 +1337,7 @@ button {
                     y diseñadas para representar proyectos y negocios.
                 </p>
                 <button type="button" class="product-open" aria-label="Ver detalles de PÁGINAS WEB"
-                    data-title="PÁGINAS WEB"
+                    data-title="PÁGINAS WEB" data-code="00003"
                     data-description="Diseño y desarrollo de páginas web con interfaces modernas, adaptación a celulares, secciones personalizadas y una identidad visual propia."
                     data-price="Desde S/400. Obten tu cotizacion perzonalizada" data-message="Hola, quiero solicitar una página web."> </button>
             </div>
@@ -1353,7 +1357,7 @@ button {
                     privacidad y seguridad de sistemas digitales.
                 </p>
                 <button type="button" class="product-open" aria-label="Ver detalles de SEGURIDAD AVANZADA"
-                    data-title="SEGURIDAD AVANZADA"
+                    data-title="SEGURIDAD AVANZADA" data-code="00004"
                     data-description="Exploramos soluciones de seguridad tecnológica, protección de sistemas, buenas prácticas de privacidad y herramientas para mejorar la seguridad digital."
                     data-price="Paquetes personalizados desde S/280" data-message="Hola, quiero información sobre seguridad avanzada."> </button>
             </div>
@@ -1421,6 +1425,7 @@ button {
                 <p id="modalDescription"></p>
                 <div class="modal-price" id="modalPrice"></div>
                 <div id="modalPurchase"></div>
+                <p class="product-code" id="modalCode"></p>
             </div>
         </div>
 
@@ -1429,7 +1434,7 @@ button {
 
 <script src="db-config.js?v=2"></script>
 <script src="db.js?v=3"></script>
-<script src="catalogo.js?v=2"></script>
+<script src="catalogo.js?v=3"></script>
 <script>
 window.zirqelonCatalogReady = window.ZirqelonCatalog ? window.ZirqelonCatalog.load().then(data => {
     window.ZirqelonCatalog.renderStore(data);
@@ -1475,6 +1480,7 @@ const modalMainImage = document.getElementById("modalMainImage");
 document.querySelectorAll(".product-open").forEach(button => {
     button.addEventListener("click", () => {
         modalTitle.textContent = button.dataset.title;
+        document.getElementById('modalCode').textContent = 'Código: ' + button.dataset.code;
         modalDescription.textContent = button.dataset.description;
         modalPrice.textContent = catalogLoaded ? button.dataset.price : 'Consulta el precio actualizado por WhatsApp.';
 
@@ -1509,7 +1515,7 @@ document.addEventListener("keydown", event => {
 <button type="button" class="shop-button shop-cart" id="shopCart">Carrito (0)</button>
 <dialog class="shop-dialog shop-promo" id="shopPromo" aria-labelledby="promoTitle">
     <button type="button" class="shop-button shop-secondary shop-close" data-shop-close aria-label="Cerrar promoción">×</button>
-    <h2 id="promoTitle">¡Gran descuento en AETHER!</h2>
+    <h2 id="promoTitle">Promoción de diciembre · AETHER</h2>
     <img src="aether-glasses.png" alt="Lentes inteligentes AETHER">
     <p>Antes <del>S/ 2,800</del> · Ahora <strong>S/ 2,700</strong></p>
     <p>Ahorras S/ 100</p>
@@ -1655,7 +1661,7 @@ document.addEventListener("keydown", event => {
             const row = document.createElement('li');
             const name = document.createElement('span');
             name.className = 'cart-row-name';
-            name.textContent = product.dataset.title + ' · ' + price(product);
+            name.textContent = product.dataset.title + ' · ' + price(product) + ' · Código: ' + product.dataset.code;
             const controls = document.createElement('div');
             controls.className = 'cart-row-controls';
             const stepper = makeStepper(delta => setCart(product, Math.max(0, Math.min(maxQuantity, (cart.get(product) || 0) + delta))));
@@ -1713,7 +1719,10 @@ document.addEventListener("keydown", event => {
             buy: makeButton('Comprar ahora', () => checkout([[product, quantityOf(product)]]))
         };
         actions.append(control.stepper.root, control.add, control.buy);
-        product.after(actions);
+        const productCode = document.createElement('p');
+        productCode.className = 'product-code';
+        productCode.textContent = 'Código: ' + product.dataset.code;
+        product.after(actions, productCode);
         cardControls.set(product, control);
         renderControls(control, product);
         product.addEventListener('click', () => {
@@ -1738,7 +1747,7 @@ document.addEventListener("keydown", event => {
         if (order.length === 0 || !event.currentTarget.reportValidity()) return;
         const data = new FormData(event.currentTarget);
         const lines = order.map(([product, quantity]) =>
-            quantity + ' × ' + product.dataset.title + ' · ' + price(product));
+            quantity + ' × ' + product.dataset.title + ' · Código: ' + product.dataset.code + ' · ' + price(product));
         const message = [
             'Hola, quiero hacer un pedido en ZIRQELON.',
             '', ...lines, '',
